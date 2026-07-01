@@ -1,0 +1,10 @@
+name: forbidden-words
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fail on forbidden terms
+        run: |
+          ! grep -rniE 'h[u]stle' --include='*.md' . || (echo "forbidden word found" && exit 1)
